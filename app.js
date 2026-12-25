@@ -1,0 +1,143 @@
+document.addEventListener('DOMContentLoaded', function() {
+  // Mobile menu toggle
+  const navToggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  navToggle.addEventListener('click', function() {
+    navLinks.classList.toggle('active');
+    this.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+  });
+
+  // Scroll reveal
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+
+  // Cart functionality
+  const cartBtn = document.getElementById('cart-btn');
+  const cartCount = document.getElementById('cart-count');
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  function updateCartCount() {
+    cartCount.textContent = cart.length;
+  }
+
+  cartBtn.addEventListener('click', function() {
+    // Cart drawer will be implemented in a future step
+    console.log('Cart button clicked');
+  });
+
+  // Newsletter form
+  const newsletterForm = document.getElementById('newsletter-form');
+
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = this.elements.email.value;
+      // In a real app, you would send this to your backend
+      console.log('Newsletter submission:', email);
+      showToast('Thank you for subscribing to our newsletter!');
+      this.reset();
+    });
+  }
+
+  // Course grid
+  const courseGrid = document.getElementById('course-grid');
+
+  if (courseGrid) {
+    const featuredCourses = KuzAppData.courses.filter(course => course.badge);
+    featuredCourses.forEach(course => {
+      const courseCard = document.createElement('article');
+      courseCard.className = 'card reveal';
+      courseCard.innerHTML = `
+        <div class="card-media" style="--hue:${course.imageHue}"></div>
+        <div class="card-body">
+          ${course.badge ? `<span class="badge">${course.badge}</span>` : ''}
+          <h3>${course.title}</h3>
+          <p>${course.description}</p>
+          <div class="card-foot">
+            <span class="price">$${course.price} ${course.originalPrice ? `<span class="original-price">$${course.originalPrice}</span>` : ''}</span>
+            <button class="btn btn-sm btn-primary" data-course-id="${course.id}">Add to Cart</button>
+          </div>
+        </div>
+      `;
+      courseGrid.appendChild(courseCard);
+    });
+
+    // Add event listeners to course buttons
+    const courseButtons = courseGrid.querySelectorAll('.btn-primary');
+    courseButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const courseId = parseInt(this.getAttribute('data-course-id'));
+        const course = KuzAppData.courses.find(c => c.id === courseId);
+        cart.push(course);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        showToast(`${course.title} added to cart!`);
+      });
+    });
+  }
+
+  // Testimonial grid
+  const testimonialGrid = document.getElementById('testimonial-grid');
+
+  if (testimonialGrid) {
+    KuzAppData.testimonials.forEach(testimonial => {
+      const testimonialCard = document.createElement('article');
+      testimonialCard.className = 'card reveal';
+      testimonialCard.innerHTML = `
+        <div class="card-body">
+          <div class="rating">
+            ${'<span class="star">★</span>'.repeat(testimonial.rating)}${'<span class="star muted">★</span>'.repeat(5 - testimonial.rating)}
+          </div>
+          <p>${testimonial.text}</p>
+          <div class="card-foot">
+            <div class="avatar" style="--hue:${testimonial.avatarHue}"></div>
+            <div>
+              <h4>${testimonial.name}</h4>
+              <p class="muted">${testimonial.role}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      testimonialGrid.appendChild(testimonialCard);
+    });
+  }
+
+  // Toast notifications
+  function showToast(message) {
+    const toastWrap = document.getElementById('toast-wrap');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    toastWrap.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.add('show');
+    }, 10);
+
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => {
+        toast.remove();
+      }, 300);
+    }, 3000);
+  }
+
+  // Initialize
+  function init() {
+    updateCartCount();
+  }
+
+  init();
+});
