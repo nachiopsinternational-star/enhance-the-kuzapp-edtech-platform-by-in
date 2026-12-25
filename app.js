@@ -116,31 +116,6 @@ document.addEventListener('DOMContentLoaded', function() {
       showToast('Course added to cart');
     }
   }
-    if (!cartItemsContainer) return;
-    if (cart.length === 0) {
-      cartItemsContainer.innerHTML = '<div class="empty-state"><p>Your cart is empty.</p><a href="courses.html" class="btn btn-sm btn-primary">Explore Courses</a></div>';
-      if (cartTotalPrice) cartTotalPrice.textContent = '$0';
-      return;
-    }
-
-    let total = 0;
-    cartItemsContainer.innerHTML = cart.map((item, index) => {
-      total += item.price;
-      return `
-        <div class="cart-item">
-          <div class="cart-item-info">
-            <h4>${item.title}</h4>
-            <span class="price">$${item.price}</span>
-          </div>
-          <button class="btn btn-sm btn-ghost" onclick="window.removeFromCart(${index})">Remove</button>
-        </div>
-      `;
-    }).join('');
-
-    if (cartTotalPrice) {
-      cartTotalPrice.textContent = `$${total}`;
-    }
-  }
 
   window.removeFromCart = function(index) {
     cart.splice(index, 1);
@@ -250,156 +225,48 @@ document.addEventListener('DOMContentLoaded', function() {
       list.sort((a, b) => b.reviewsCount - a.reviewsCount);
     }
 
-    courseGrid.innerHTML = '';
-    if (list.length === 0) {
-      courseGrid.innerHTML = '<div class="empty-state" style="grid-column: 1/-1; text-align:center; padding: 40px;"><h3>No courses found</h3><p class="muted">Try adjusting your search or category filter.</p></div>';
-      return;
-    }
-
-    list.forEach(course => {
-      const card = document.createElement('article');
-      card.className = 'card reveal reveal-visible';
-      card.innerHTML = `
-        <div class="card-media" style="--hue:${course.imageHue || 210}"></div>
-        <div class="card-body">
-          ${course.badge ? `<span class="badge">${course.badge}</span>` : ''}
-          <h3>${course.title}</h3>
-          <p>${course.description}</p>
-          <div class="card-foot">
-            <span class="price">$${course.price} ${course.originalPrice ? `<span class="original-price" style="text-decoration:line-through; color:var(--muted); font-size:0.9rem; margin-left:6px;">$${course.originalPrice}</span>` : ''}</span>
-            <button class="btn btn-sm btn-primary" onclick="window.addCourseToCart(${course.id})">Add to Cart</button>
-          </div>
-        </div>
-      `;
-      courseGrid.appendChild(card);
-    });
-  }
-
-  window.addCourseToCart = function(id) {
-    const course = KuzAppData.courses.find(c => c.id === id);
-    if (course) {
-      cart.push(course);
-      saveCart();
-      showToast(`${course.title} added to cart!`);
-    }
-  };
-
-  if (categoryFilter) categoryFilter.addEventListener('change', renderCoursesList);
-  if (sortBy) sortBy.addEventListener('change', renderCoursesList);
-  if (searchInput) searchInput.addEventListener('input', renderCoursesList);
-
-  // Initial render on courses page or index page
-  if (courseGrid) {
-    if (window.location.pathname.includes('courses.html')) {
-      renderCoursesList();
-    } else {
-      // On home page, show featured courses
-      const featured = KuzAppData.courses.filter(c => c.badge);
-      courseGrid.innerHTML = '';
-      featured.forEach(course => {
-        const card = document.createElement('article');
-        card.className = 'card reveal reveal-visible';
-        card.innerHTML = `
-          <div class="card-media" style="--hue:${course.imageHue || 210}"></div>
+    // Render courses
+    courseGrid.innerHTML = list.map(course => {
+      const badge = course.badge ? `<span class="badge">${course.badge}</span>` : '';
+      const originalPrice = course.originalPrice ? `<span class="original-price">$${course.originalPrice}</span>` : '';
+      return `
+        <article class="card reveal">
+          <div class="card-media" style="--hue:${course.imageHue}"></div>
           <div class="card-body">
-            <span class="badge">${course.badge}</span>
+            ${badge}
             <h3>${course.title}</h3>
             <p>${course.description}</p>
+            <div class="rating">
+              <span class="stars">${'★'.repeat(Math.floor(course.rating))}${'☆'.repeat(5 - Math.floor(course.rating))}</span>
+              <span class="review-count">(${course.reviewsCount})</span>
+            </div>
             <div class="card-foot">
-              <span class="price">$${course.price}</span>
+              <span class="price">$${course.price} ${originalPrice}</span>
               <button class="btn btn-sm btn-primary" onclick="window.addCourseToCart(${course.id})">Add to Cart</button>
             </div>
           </div>
-        `;
-        courseGrid.appendChild(card);
-      });
+        </article>
+      `;
+    }).join('');
+  }
+
+  // Initialize
+  if (courseGrid) {
+    renderCoursesList();
+
+    if (categoryFilter) {
+      categoryFilter.addEventListener('change', renderCoursesList);
+    }
+
+    if (sortBy) {
+      sortBy.addEventListener('change', renderCoursesList);
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', renderCoursesList);
     }
   }
 
-  // Testimonials render
-  const testimonialGrid = document.getElementById('testimonial-grid');
-  if (testimonialGrid && typeof KuzAppData !== 'undefined') {
-    testimonialGrid.innerHTML = KuzAppData.testimonials.map(t => `
-      <article class="card reveal reveal-visible">
-        <div class="card-body">
-          <div class="rating">${'★'.repeat(t.rating)}</div>
-          <p>"${t.text}"</p>
-          <div class="card-foot" style="margin-top:16px;">
-            <div class="avatar" style="--hue:${t.avatarHue || 140}; width:36px; height:36px; border-radius:50%; background:hsl(${t.avatarHue || 140}, 60%, 50%);"></div>
-            <div>
-              <h4 style="font-size:0.95rem; margin:0;">${t.name}</h4>
-              <p class="muted" style="font-size:0.85rem; margin:0;">${t.role}</p>
-            </div>
-          </div>
-        </div>
-      </article>
-    `).join('');
-  }
-
-  // TTS & AI Tutor Simulation
-  const ttsToggle = document.getElementById('tts-toggle');
-  let ttsEnabled = false;
-  if (ttsToggle) {
-    ttsToggle.addEventListener('click', function() {
-      ttsEnabled = !ttsEnabled;
-      this.classList.toggle('active', ttsEnabled);
-      this.textContent = ttsEnabled ? '🔊 TTS Enabled' : '🔇 Enable TTS';
-      showToast(ttsEnabled ? 'Speech Synthesis enabled for course modules.' : 'Speech Synthesis disabled.');
-    });
-  }
-
-  const aiChatForm = document.getElementById('ai-chat-form');
-  const aiChatInput = document.getElementById('ai-chat-input');
-  const aiChatMessages = document.getElementById('ai-chat-messages');
-
-  if (aiChatForm && aiChatInput && aiChatMessages) {
-    aiChatForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const query = aiChatInput.value.trim();
-      if (!query) return;
-
-      // Append user message
-      const userMsg = document.createElement('div');
-      userMsg.className = 'chat-message user';
-      userMsg.innerHTML = `<div class="msg-bubble">${query}</div>`;
-      aiChatMessages.appendChild(userMsg);
-      aiChatInput.value = '';
-      aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
-
-      // Simulate AI response
-      setTimeout(() => {
-        const aiMsg = document.createElement('div');
-        aiMsg.className = 'chat-message ai';
-        
-        let responseText = "That is an insightful question about " + query + ". In KuzApp's curriculum, we break this down into digestible concepts with interactive code sandboxes and AI quizzes.";
-        if (query.toLowerCase().includes('python') || query.toLowerCase().includes('code')) {
-          responseText = "Python is wonderful for AI and data science! Let's examine a quick example: `print('Hello KuzApp')`. Would you like a practice exercise on functions or loops?";
-        } else if (query.toLowerCase().includes('price') || query.toLowerCase().includes('cost')) {
-          responseText = "KuzApp offers flexible individual courses starting at $149, or our Unlimited Pass for $29/month with full access to all AI tutors and certificates.";
-        }
-
-        aiMsg.innerHTML = `<div class="msg-bubble">${responseText}</div>`;
-        aiChatMessages.appendChild(aiMsg);
-        aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
-
-        if (ttsEnabled && 'speechSynthesis' in window) {
-          const utterance = new SpeechSynthesisUtterance(responseText);
-          window.speechSynthesis.speak(utterance);
-        }
-      }, 800);
-    });
-  }
-
-  // Contact Form
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      showToast('Thank you! Your message has been sent to our academic team.');
-      this.reset();
-    });
-  }
-
-  // Initial State
+  // Initialize cart count
   updateCartCount();
 });
