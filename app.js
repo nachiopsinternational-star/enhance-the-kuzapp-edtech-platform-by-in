@@ -103,6 +103,45 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  // Add this function to handle adding courses to cart
+  window.addCourseToCart = function(courseId) {
+    const course = KuzAppData.courses.find(c => c.id === courseId);
+    if (course) {
+      cart.push({
+        id: course.id,
+        title: course.title,
+        price: course.price
+      });
+      saveCart();
+      showToast('Course added to cart');
+    }
+  }
+    if (!cartItemsContainer) return;
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = '<div class="empty-state"><p>Your cart is empty.</p><a href="courses.html" class="btn btn-sm btn-primary">Explore Courses</a></div>';
+      if (cartTotalPrice) cartTotalPrice.textContent = '$0';
+      return;
+    }
+
+    let total = 0;
+    cartItemsContainer.innerHTML = cart.map((item, index) => {
+      total += item.price;
+      return `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.title}</h4>
+            <span class="price">$${item.price}</span>
+          </div>
+          <button class="btn btn-sm btn-ghost" onclick="window.removeFromCart(${index})">Remove</button>
+        </div>
+      `;
+    }).join('');
+
+    if (cartTotalPrice) {
+      cartTotalPrice.textContent = `$${total}`;
+    }
+  }
+
   window.removeFromCart = function(index) {
     cart.splice(index, 1);
     saveCart();

@@ -181,5 +181,23 @@
   </footer>
   <div class="toast-wrap" id="toast-wrap"></div>
   <script src="app.js"></script>
+<script>
+  // Initialize scroll reveal for all pages
+  document.addEventListener('DOMContentLoaded', function() {
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(element => {
+      observer.observe(element);
+    });
+  });
+</script>
 </body>
 </html>
