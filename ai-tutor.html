@@ -1,84 +1,154 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Tutor - KuzApp EdTech</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="brand.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header class="site-header">
-    <div class="nav container">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">K</span>
-        KuzApp EdTech
-      </a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="courses.html">Courses</a></li>
-        <li><a href="ai-tutor.html">AI Tutor</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="icon-btn" aria-label="Search" id="search-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button class="icon-btn" aria-label="Cart" id="cart-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-          <span class="badge" id="cart-count">0</span>
-        </button>
-      </div>
-      <button class="nav-toggle" aria-label="Menu" id="nav-toggle">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-      </button>
+<header class="site-header">
+  <div class="nav container">
+    <a class="brand" href="index.html"><span class="brand-mark">K</span> KuzApp EdTech</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="ai-tutor.html" class="active">AI Tutor</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Cart" id="cart-btn">Cart <span class="badge" id="cart-count">0</span></button>
     </div>
-  </header>
-  <main>
-    <!-- Content will be added in subsequent steps -->
-  </main>
-  <footer class="site-footer">
+    <button class="nav-toggle" aria-label="Menu" id="nav-toggle">Menu</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <span class="badge">AI-Powered Learning</span>
+        <h1>Meet Kuzu: Your Personal 24/7 AI EdTech Tutor</h1>
+        <p class="lead">Experience personalized, adaptive learning with speech synthesis (TTS), instant code reviews, and step-by-step problem solving tailored to your pace.</p>
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-primary">Try AI Tutor Demo</a>
+          <a href="courses.html" class="btn btn-ghost">Explore Courses</a>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="hero-card">
+          <div class="icon-badge">🤖</div>
+          <h3>Adaptive AI Assistant</h3>
+          <p>Understands your learning style and explains complex concepts in simple terms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h3>KuzApp EdTech</h3>
-          <p>Personalized learning for tomorrow's leaders.</p>
-        </div>
-        <div>
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="courses.html">Courses</a></li>
-            <li><a href="ai-tutor.html">AI Tutor</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Contact Us</h3>
-          <p>Email: info@kuzapp.com</p>
-          <p>Phone: (123) 456-7890</p>
-          <p>Address: 123 Education Lane, Knowledge City</p>
-        </div>
-        <div>
-          <h3>Newsletter</h3>
-          <p>Subscribe to our newsletter for updates.</p>
-          <form id="newsletter-form">
-            <label class="field">
-              <span>Email</span>
-              <input type="email" required>
-            </label>
-            <button class="btn btn-primary" type="submit">Subscribe</button>
-          </form>
-        </div>
+      <div class="section-head reveal">
+        <span class="eyebrow">Capabilities</span>
+        <h2>How Kuzu AI Transforms Your Study Sessions</h2>
+        <p class="lead">Powered by advanced educational language models to make mastery faster and deeper.</p>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 KuzApp EdTech. All rights reserved.</p>
+      <div class="grid grid-3">
+        <div class="feature reveal">
+          <div class="icon-badge">🔊</div>
+          <h3>Text-to-Speech (TTS)</h3>
+          <p>Listen to explanations on the go with natural-sounding speech synthesis and adjustable voice speed.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="icon-badge">⚡</div>
+          <h3>Instant Code & Concept Review</h3>
+          <p>Paste your code snippets or homework questions and get real-time feedback with constructive tips.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="icon-badge">📈</div>
+          <h3>Dynamic Quiz Generation</h3>
+          <p>Kuzu automatically creates custom practice quizzes based on the exact topics you struggle with.</p>
+        </div>
       </div>
     </div>
-  </footer>
-  <div class="toast-wrap" id="toast-wrap"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+  </section>
+
+  <section class="section" id="demo">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Interactive Playground</span>
+        <h2>Chat with Kuzu AI</h2>
+        <p class="lead">Test out the interactive tutor below. Ask a study question or try a sample prompt!</p>
+      </div>
+      
+      <div class="ai-demo-container reveal">
+        <div class="ai-demo-toolbar">
+          <div class="ai-status"><span class="status-dot"></span> Kuzu AI is online</div>
+          <div class="tts-control">
+            <label for="tts-toggle-switch" class="tts-label">🔊 TTS Audio:</label>
+            <input type="checkbox" id="tts-toggle-switch" checked>
+            <span class="tts-status">Enabled</span>
+          </div>
+        </div>
+
+        <div class="ai-chat-window" id="ai-chat-window">
+          <div class="ai-message ai">
+            <div class="avatar-sm">🤖</div>
+            <div class="message-content">
+              <p>Hello! I'm Kuzu, your AI tutor. What are we learning today? You can ask me about Python, Data Science, Leadership, or request a quick quiz!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-suggestions">
+          <button class="btn btn-sm btn-ghost suggestion-chip" data-prompt="Explain recursion in Python simply.">Explain recursion in Python</button>
+          <button class="btn btn-sm btn-ghost suggestion-chip" data-prompt="What are the core principles of strategic management?">Strategic management principles</button>
+          <button class="btn btn-sm btn-ghost suggestion-chip" data-prompt="Give me a quick 3-question quiz on React hooks.">Quiz me on React hooks</button>
+        </div>
+
+        <form class="ai-input-form" id="ai-input-form">
+          <input type="text" id="ai-user-input" placeholder="Ask Kuzu anything about your courses..." required>
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="container text-center reveal">
+      <h2>Ready to Accelerate Your Learning?</h2>
+      <p class="lead">Join thousands of students leveraging Kuzu AI to master new skills in record time.</p>
+      <a href="courses.html" class="btn btn-primary btn-lg">Browse All Courses</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">K</span> KuzApp EdTech</a>
+        <p class="muted">Personalized learning platform empowering tomorrow's leaders with cutting-edge AI and expert-led courses.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="courses.html">Course Catalog</a></li>
+          <li><a href="ai-tutor.html">AI Tutor</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p class="muted">100 Innovation Way, Silicon Valley, CA</p>
+        <p class="muted">support@kuzapp.edu | +1 (555) 234-5678</p>
+      </div>
+      <div>
+        <h4>Stay Updated</h4>
+        <form id="newsletter-form" class="form-row">
+          <input type="email" name="email" placeholder="Your email address" required class="field">
+          <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 KuzApp EdTech. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="app.js"></script>

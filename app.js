@@ -275,3 +275,88 @@ document.addEventListener('DOMContentLoaded', function() {
   if (document.getElementById('course-grid')) {
     renderCourses();
   }
+
+  // AI Tutor Demo & TTS Simulation
+  const aiChatWindow = document.getElementById('ai-chat-window');
+  const aiInputForm = document.getElementById('ai-input-form');
+  const aiUserInput = document.getElementById('ai-user-input');
+  const ttsToggleSwitch = document.getElementById('tts-toggle-switch');
+  const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+  function speakText(text) {
+    if (ttsToggleSwitch && ttsToggleSwitch.checked) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel(); // stop previous speech
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 1.0;
+        utterance.pitch = 1.0;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        console.log('Speech synthesis not supported in this browser.');
+      }
+    }
+  }
+
+  function appendAiMessage(sender, text) {
+    if (!aiChatWindow) return;
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `ai-message ${sender}`;
+    msgDiv.innerHTML = `
+      <div class="avatar-sm">${sender === 'ai' ? '🤖' : '👤'}</div>
+      <div class="message-content">
+        <p>${text}</p>
+      </div>
+    `;
+    aiChatWindow.appendChild(msgDiv);
+    aiChatWindow.scrollTop = aiChatWindow.scrollHeight;
+
+    if (sender === 'ai') {
+      speakText(text);
+    }
+  }
+
+  if (aiInputForm) {
+    aiInputForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const question = aiUserInput.value.trim();
+      if (!question) return;
+
+      appendAiMessage('user', question);
+      aiUserInput.value = '';
+
+      // Simulate AI response
+      setTimeout(() => {
+        let reply = `That's a thoughtful question about "${question}". Kuzu AI recommends breaking it down into core logical components and practicing with our interactive exercises in the course catalog!`;
+        if (question.toLowerCase().includes('python') || question.toLowerCase().includes('recursion')) {
+          reply = `In Python, recursion occurs when a function calls itself. Every recursive function needs a base case to stop infinite loops! For example: def countdown(n): if n <= 0: return; print(n); countdown(n-1).`;
+        } else if (question.toLowerCase().includes('quiz')) {
+          reply = `Here is your quick quiz: What hook in React lets you manage state in functional components? A) useEffect, B) useState, C) useContext. Correct answer is B) useState!`;
+        } else if (question.toLowerCase().includes('strategic')) {
+          reply = `Core principles of strategic management include: 1) Environmental scanning, 2) Strategy formulation, 3) Strategy implementation, and 4) Evaluation and control.`;
+        }
+        appendAiMessage('ai', reply);
+      }, 800);
+    });
+  }
+
+  if (suggestionChips) {
+    suggestionChips.forEach(chip => {
+      chip.addEventListener('click', function() {
+        const promptText = this.getAttribute('data-prompt');
+        if (aiUserInput) {
+          aiUserInput.value = promptText;
+          aiInputForm.dispatchEvent(new Event('submit'));
+        }
+      });
+    });
+  }
+
+  if (ttsToggleSwitch) {
+    ttsToggleSwitch.addEventListener('change', function() {
+      const statusSpan = this.nextElementSibling;
+      if (statusSpan) {
+        statusSpan.textContent = this.checked ? 'Enabled' : 'Disabled';
+      }
+      showToast(this.checked ? 'TTS Voice Synthesis Enabled' : 'TTS Voice Synthesis Disabled');
+    });
+  }
