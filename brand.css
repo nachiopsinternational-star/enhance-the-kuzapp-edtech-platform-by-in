@@ -137,3 +137,55 @@ body {
     display: block;
   }
 }
+/* Course Page Styles */
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-select {
+  padding: 8px 16px;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+.course-modal-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 32px;
+}
+
+.course-modal-media {
+  height: 300px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, hsl(var(--hue), 70%, 60%), hsl(var(--hue), 70%, 40%));
+}
+
+.course-modal-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .course-modal-content {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-controls {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

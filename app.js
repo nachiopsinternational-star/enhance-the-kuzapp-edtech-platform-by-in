@@ -141,3 +141,137 @@ document.addEventListener('DOMContentLoaded', function() {
 
   init();
 });
+  // Course filter and sort
+  const categoryFilter = document.getElementById('category-filter');
+  const sortBy = document.getElementById('sort-by');
+  const courseModal = document.getElementById('course-modal');
+  const courseModalOverlay = document.getElementById('course-modal-overlay');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-body');
+  const modalAddToCart = document.getElementById('modal-add-to-cart');
+  const modalClose = document.getElementById('modal-close');
+  const modalCloseBottom = document.getElementById('modal-close-bottom');
+
+  let currentCourseId = null;
+
+  function renderCourses(filter = 'all', sort = 'popularity') {
+    const courseGrid = document.getElementById('course-grid');
+    courseGrid.innerHTML = '';
+
+    let filteredCourses = [...KuzAppData.courses];
+
+    // Apply category filter
+    if (filter !== 'all') {
+      filteredCourses = filteredCourses.filter(course => course.category === filter);
+    }
+
+    // Apply sorting
+    switch (sort) {
+      case 'price-low':
+        filteredCourses.sort((a, b) => a.price - b.price);
+        break;
+      case 'price-high':
+        filteredCourses.sort((a, b) => b.price - a.price);
+        break;
+      case 'rating':
+        filteredCourses.sort((a, b) => b.rating - a.rating);
+        break;
+      case 'popularity':
+      default:
+        filteredCourses.sort((a, b) => b.reviewsCount - a.reviewsCount);
+    }
+
+    // Render courses
+    filteredCourses.forEach(course => {
+      const courseCard = document.createElement('article');
+      courseCard.className = 'card reveal';
+      courseCard.innerHTML = `
+        <div class="card-media" style="--hue:${course.imageHue}"></div>
+        <div class="card-body">
+          ${course.badge ? `<span class="badge">${course.badge}</span>` : ''}
+          <h3>${course.title}</h3>
+          <p>${course.description}</p>
+          <div class="card-foot">
+            <span class="price">$${course.price} ${course.originalPrice ? `<span class="original-price">$${course.originalPrice}</span>` : ''}</span>
+            <button class="btn btn-sm btn-primary" data-course-id="${course.id}">View Details</button>
+          </div>
+        </div>
+      `;
+      courseGrid.appendChild(courseCard);
+    });
+
+    // Add event listeners to course buttons
+    const courseButtons = courseGrid.querySelectorAll('.btn-primary');
+    courseButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const courseId = parseInt(this.getAttribute('data-course-id'));
+        showCourseModal(courseId);
+      });
+    });
+  }
+
+  function showCourseModal(courseId) {
+    const course = KuzAppData.courses.find(c => c.id === courseId);
+    currentCourseId = courseId;
+
+    modalTitle.textContent = course.title;
+    modalBody.innerHTML = `
+      <div class="course-modal-content">
+        <div class="course-modal-media" style="--hue:${course.imageHue}"></div>
+        <div class="course-modal-details">
+          <div class="rating">
+            ${'<span class="star">★</span>'.repeat(course.rating)}${'<span class="star muted">★</span>'.repeat(5 - course.rating)}
+            <span class="muted">(${course.reviewsCount} reviews)</span>
+          </div>
+          <p>${course.description}</p>
+          <p><strong>Origin:</strong> ${course.origin}</p>
+          <p><strong>Duration:</strong> ${course.duration}</p>
+          <p><strong>Level:</strong> ${course.level}</p>
+          <p class="price">$${course.price} ${course.originalPrice ? `<span class="original-price">$${course.originalPrice}</span>` : ''}</p>
+        </div>
+      </div>
+    `;
+
+    courseModal.classList.add('active');
+    courseModalOverlay.classList.add('active');
+  }
+
+  function closeCourseModal() {
+    courseModal.classList.remove('active');
+    courseModalOverlay.classList.remove('active');
+  }
+
+  if (categoryFilter && sortBy) {
+    categoryFilter.addEventListener('change', function() {
+      renderCourses(this.value, sortBy.value);
+    });
+
+    sortBy.addEventListener('change', function() {
+      renderCourses(categoryFilter.value, this.value);
+    });
+  }
+
+  if (modalAddToCart) {
+    modalAddToCart.addEventListener('click', function() {
+      const course = KuzAppData.courses.find(c => c.id === currentCourseId);
+      cart.push(course);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${course.title} added to cart!`);
+      closeCourseModal();
+    });
+  }
+
+  if (modalClose || modalCloseBottom) {
+    modalClose.addEventListener('click', closeCourseModal);
+    modalCloseBottom.addEventListener('click', closeCourseModal);
+  }
+
+  if (courseModalOverlay) {
+    courseModalOverlay.addEventListener('click', closeCourseModal);
+  }
+
+  // Initialize course grid
+  if (document.getElementById('course-grid')) {
+    renderCourses();
+  }

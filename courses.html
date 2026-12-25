@@ -36,7 +36,64 @@
     </div>
   </header>
   <main>
-    <!-- Content will be added in subsequent steps -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>Expand Your Knowledge</h1>
+            <p class="lead">Explore our comprehensive course catalog designed to help you achieve your personal and professional goals.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary">Browse All Courses</button>
+              <button class="btn btn-ghost">View Featured</button>
+            </div>
+          </div>
+          <div class="hero-art">
+            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+              <rect x="50" y="50" width="300" height="200" rx="10" fill="var(--primary)" opacity="0.8"/>
+              <rect x="100" y="100" width="200" height="150" rx="10" fill="var(--accent)" opacity="0.8"/>
+              <rect x="150" y="150" width="100" height="75" rx="10" fill="var(--surface)" opacity="0.8"/>
+              <circle cx="200" cy="100" r="20" fill="var(--primary)"/>
+              <circle cx="250" cy="150" r="20" fill="var(--accent)"/>
+              <circle cx="150" cy="200" r="20" fill="var(--primary)"/>
+              <path d="M100 100 L150 150 L200 100 Z" fill="var(--surface)" opacity="0.8"/>
+              <path d="M200 150 L250 200 L300 150 Z" fill="var(--surface)" opacity="0.8"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Course Catalog</h2>
+          <p class="lead">Discover courses across various categories to suit your learning needs.</p>
+        </div>
+        <div class="filter-controls">
+          <div class="filter-group">
+            <label for="category-filter">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="all">All Categories</option>
+              <option value="technology">Technology</option>
+              <option value="business">Business</option>
+              <option value="creative">Creative</option>
+              <option value="personal-development">Personal Development</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="sort-by">Sort By:</label>
+            <select id="sort-by" class="filter-select">
+              <option value="popularity">Popularity</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Rating</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-3" id="course-grid">
+          <!-- Course cards will be inserted here by JavaScript -->
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="container">
@@ -79,6 +136,22 @@
     </div>
   </footer>
   <div class="toast-wrap" id="toast-wrap"></div>
+  <div class="overlay" id="course-modal-overlay"></div>
+  <div class="drawer" id="course-modal">
+    <div class="drawer-head">
+      <h2 id="modal-title">Course Details</h2>
+      <button class="icon-btn" aria-label="Close" id="modal-close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="modal-body">
+      <!-- Course details will be inserted here by JavaScript -->
+    </div>
+    <div class="drawer-foot">
+      <button class="btn btn-primary" id="modal-add-to-cart">Add to Cart</button>
+      <button class="btn btn-ghost" id="modal-close-bottom">Close</button>
+    </div>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
