@@ -360,3 +360,106 @@ document.addEventListener('DOMContentLoaded', function() {
       showToast(this.checked ? 'TTS Voice Synthesis Enabled' : 'TTS Voice Synthesis Disabled');
     });
   }
+
+  // Contact form
+  const contactForm = document.getElementById('contact-form');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = this.elements.name.value;
+      const email = this.elements.email.value;
+      const subject = this.elements.subject.value;
+      const message = this.elements.message.value;
+      // In a real app, you would send this to your backend
+      console.log('Contact form submission:', { name, email, subject, message });
+      showToast('Thank you for your message. We will get back to you soon!');
+      this.reset();
+    });
+  }
+
+  // Toast notification
+  function showToast(message) {
+    const toastWrap = document.getElementById('toast-wrap');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    toastWrap.appendChild(toast);
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+
+  // Initialize the app
+  function init() {
+    // Mobile menu toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    navToggle.addEventListener('click', function() {
+      navLinks.classList.toggle('active');
+      this.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+    });
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(element => {
+      observer.observe(element);
+    });
+
+    // Cart functionality
+    const cartBtn = document.getElementById('cart-btn');
+    const cartCount = document.getElementById('cart-count');
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function updateCartCount() {
+      cartCount.textContent = cart.length;
+    }
+
+    cartBtn.addEventListener('click', function() {
+      // Cart drawer will be implemented in a future step
+      console.log('Cart button clicked');
+    });
+
+    // Newsletter form
+    const newsletterForm = document.getElementById('newsletter-form');
+
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = this.elements.email.value;
+        // In a real app, you would send this to your backend
+        console.log('Newsletter submission:', email);
+        showToast('Thank you for subscribing to our newsletter!');
+        this.reset();
+      });
+    }
+
+    // Contact form
+    const contactForm = document.getElementById('contact-form');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = this.elements.name.value;
+        const email = this.elements.email.value;
+        const subject = this.elements.subject.value;
+        const message = this.elements.message.value;
+        // In a real app, you would send this to your backend
+        console.log('Contact form submission:', { name, email, subject, message });
+        showToast('Thank you for your message. We will get back to you soon!');
+        this.reset();
+      });
+    }
+  }
+
+  init();
